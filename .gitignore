@@ -1,0 +1,8 @@
+*.pyc
+__pycache__/
+.DS_Store
+*.skill
+user-dict-suggest-*/
+review.html
+candidates.tsv
+summary.json

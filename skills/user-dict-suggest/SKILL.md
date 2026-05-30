@@ -1,13 +1,13 @@
 ---
 name: user-dict-suggest
-description: Analyze recent Claude and Codex session logs to suggest macOS Japanese user dictionary entries. Use when the user asks for user dictionary candidates from recent sessions, wants words and readings as editable pairs, or wants to approve a candidate list for registration. Generates TSV and browser-editable HTML for quick human cleanup, then checks approved rows against the active macOS Text Replacements database and prepares registration commands for missing rows.
+description: Analyze recent Claude and Codex session logs, suggest macOS Japanese user dictionary entries, support quick human review, and drive approved entries toward registration. Use when the user asks for dictionary candidates from recent sessions, wants words and readings as editable pairs, or wants to approve a candidate list and register missing rows. Generates TSV and browser-editable HTML, checks approved rows against the active macOS Text Replacements database, and prepares registration commands for missing rows.
 ---
 
 # user-dict-suggest
 
 ## Purpose
 
-Find words that appeared often in recent Claude/Codex sessions and turn them into editable `{登録単語, 読み方}` candidates for macOS Japanese user dictionary registration.
+Find words that appeared often in recent Claude/Codex sessions, turn them into editable `{登録単語, 読み方}` candidates, and carry approved rows toward macOS Japanese user dictionary registration.
 
 ## Workflow
 

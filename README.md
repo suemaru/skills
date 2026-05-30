@@ -1,13 +1,13 @@
 # suemaru skills
 
 Claude / Codex で使う小さな実用スキル集です。  
-いま公開しているのは、macOS の日本語ユーザー辞書に入れる候補を、最近のAI作業ログから見つけるスキルです。
+いま公開しているのは、最近のAI作業ログから候補を見つけ、確認表で手直しし、macOS の日本語ユーザー辞書へ登録するところまで進めるスキルです。
 
 ## Skills
 
 | Skill | Install name | 説明 |
 | --- | --- | --- |
-| `skills/user-dict-suggest` | `user-dict-suggest` | Claude / Codex の最近のセッションから、ユーザー辞書に登録すると便利そうな固有名詞・略語・ツール名を抽出し、編集用HTMLとTSVを作ります。 |
+| `skills/user-dict-suggest` | `user-dict-suggest` | Claude / Codex の最近のセッションから辞書登録候補を抽出し、HTMLで確認・編集したあと、承認した単語を macOS の日本語ユーザー辞書に登録する流れまで扱います。 |
 
 ## Install
 
@@ -28,7 +28,7 @@ cp -R skills/user-dict-suggest ~/.codex/skills/
 
 ## user-dict-suggest
 
-日本語IMEで毎回変換するのが面倒な語を見つけるためのスキルです。
+日本語IMEで毎回変換するのが面倒な語を、候補抽出から登録までまとめて処理するスキルです。
 
 対象にする語:
 
@@ -51,7 +51,7 @@ cp -R skills/user-dict-suggest ~/.codex/skills/
 - `review.html`: ブラウザで編集できる確認表
 - `summary.json`: 読み取ったログ数などのメタ情報
 
-登録自体は自動実行しません。候補を人間が確認してから、普段使っているユーザー辞書登録手順で追加します。
+承認後は、既に登録済みの語を確認し、未登録の語をユーザー辞書へ追加するための登録コマンドを出します。エージェント側に macOS のユーザー辞書登録スキルがある場合は、そのまま登録まで進められます。
 
 ## Safety
 
@@ -63,7 +63,7 @@ cp -R skills/user-dict-suggest ~/.codex/skills/
 ## English
 
 This repository contains small Claude/Codex skills.  
-`user-dict-suggest` analyzes recent local Claude/Codex session logs and suggests proper nouns, acronyms, and tool names that may be useful as macOS Japanese user dictionary entries. It generates an editable HTML review table and TSV. It does not write to the macOS Text Replacements database.
+`user-dict-suggest` analyzes recent local Claude/Codex session logs, prepares editable macOS Japanese user dictionary candidates, and drives the approved entries toward registration. It generates an HTML review table and TSV, checks existing Text Replacements entries, and prepares registration commands for missing rows.
 
 ## License
 

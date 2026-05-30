@@ -1,8 +1,8 @@
 # user-dict-suggest
 
-最近の Claude / Codex セッションから、macOS の日本語ユーザー辞書に登録すると便利そうな語を抽出するスキルです。
+最近の Claude / Codex セッションから、macOS の日本語ユーザー辞書に登録すると便利そうな語を抽出し、確認して、登録まで進めるスキルです。
 
-固有名詞、略語、ツール名、サービス名などを候補にし、ブラウザで編集できる確認表を作ります。普通名詞や英語から英語への置換はできるだけ落とします。
+固有名詞、略語、ツール名、サービス名などを候補にし、ブラウザで編集できる確認表を作ります。承認した行は既存登録と照合し、未登録の語をユーザー辞書に入れるための登録コマンドまで出します。
 
 ## 何ができるか
 
@@ -11,7 +11,7 @@
 - `review.html` で候補を手直しする
 - 承認した表をエージェントのチャットに貼り戻す
 - 既に macOS の `TextReplacements.db` に入っている語を確認する
-- 未登録の語を `/user-dict 単語 読み方` 形式で出す
+- 未登録の語を `/user-dict 単語 読み方` 形式で出し、登録まで進める
 
 ## 必要なもの
 
@@ -55,6 +55,8 @@ EOF
 
 既に登録済みの語は `already registered` と表示されます。未登録の語は `pending UI registration` として、登録用の `/user-dict 単語 読み方` コマンドが出ます。
 
+`/user-dict` のような macOS ユーザー辞書登録スキルを併用している場合、エージェントはこのコマンド一覧を使って登録まで実行します。
+
 ## 安全性
 
 - 候補は必ず人間が確認してください。
@@ -64,4 +66,4 @@ EOF
 
 ## English
 
-`user-dict-suggest` suggests macOS Japanese user dictionary entries from recent local Claude/Codex session logs. It creates an editable HTML table and TSV for human review, then checks approved rows against the active macOS Text Replacements database. It does not write to that database.
+`user-dict-suggest` suggests macOS Japanese user dictionary entries from recent local Claude/Codex session logs, creates an editable review table, checks approved rows against the active Text Replacements database, and prepares missing entries for registration.
